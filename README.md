@@ -1,69 +1,331 @@
-# Título Proyecto
+# Cineápolis CINENOVA
 
-## Miembros del grupo LX-XXX-X (sustituir)
+## Miembros del grupo L3-G3 (sustituir)
 
-1. Apellidos, Nombre
-1. Apellidos, Nombre
-1. Apellidos, Nombre
-1. Apellidos, Nombre
+1. Navarro Blázquez, Reyes
+2. Mérida Montiel, Sofía
+3. Loza Martínez, Nicolás
+
 
 ## 1. Introducción al problema
 
-- Descripción del problema para poner en contexto el proyecto, incluyendo información sobre los clientes y usuarios, la situación actual, problemas, expectativas, etc. Se valorará la presencia de información multimedia (fotos, gráficos, documentos escaneados, etc.).
+Cineápolis Cinenova es un cine que recién abre sus puertas en Montequinto.
+Entre las gestiones y los retoques de última hora, se han visto obligados a iniciar con su apertura sin tener un medio online con el que comunicarse con el cliente.
+
+Nuestro objetivo es diseñar un sistema de información centrado en la gestión de ventas de entradas y otros servicios de los que puedan disfrutar los clientes de Cineápolis. La herramienta integrará la información de películas, sesiones, entradas, productos de tienda y personal, buscando eliminar errores operativos, estructurar el trabajo diario y ofrecer un servicio ágil a los clientes.
+
 
 ## 2. Glosario de términos
 
-- Términos específicos del dominio del problema, ordenados alfabéticamente. Se valorará la presencia de información multimedia.
+- Butaca: Asiento perteneciente a una sala del cine, identificado por su fila y número. Cada butaca tiene un estado que permite conocer sus condiciones de uso.
+
+- Cartelera: Conjunto de películas que cuentan con sesiones programadas en el cine durante una fecha o periodo determinado.
+
+- Entrada: Registro que representa el acceso de un cliente a una sesión concreta. Contiene información como el precio, el descuento aplicado y la butaca asignada.
+
+- Estreno: Fecha a partir de la cual una película comienza su exhibición en el cine.
+
+- Historial de entradas: Conjunto de entradas adquiridas por un cliente, que permite consultar las películas y sesiones a las que ha asistido o tiene previsto asistir.
+
+- Inventario: Conjunto de productos disponibles en la tienda del cine, junto con la información de sus precios y existencias.
+
+- Puntos: Beneficios acumulados por un cliente y registrados en el sistema para su posible utilización en programas de fidelización.
+
+- Sala 3D: Sala equipada para la proyección de películas en tres dimensiones.
+
+- Sala básica: Sala convencional del cine destinada a la proyección de películas.
+
+- Sala Superpremium: Sala que ofrece servicios adicionales a los de una sala convencional, como la posibilidad de solicitar productos de la tienda para recibirlos en la butaca.
+
+- Sesión: Proyección programada de una película en una sala determinada, en una fecha y hora concretas.
+
+- Stock: Cantidad de unidades disponibles de un producto en la tienda del cine.
+
+- Tipo de sala: Clasificación de las salas según sus características y servicios: básica, 3D o Superpremium.
+
+- Tipo de trabajador: Clasificación del personal según las funciones que desempeña en el cine, como taquillero, trabajador de tienda, limpiador, proyeccionista o acomodador.
+
 
 ## 3. Visión general del sistema
 
 ### 3.1. Requisitos generales
 
+#### R.G.01. Gestión de películas y cartelera
+
+El sistema deberá permitir gestionar la información de las películas del cine, así como organizar la cartelera actual y los próximos estrenos, facilitando a los clientes la consulta de las películas disponibles.
+
+#### R.G.02. Gestión de salas y sesiones
+
+El sistema deberá permitir gestionar las salas del cine, sus características y sus butacas, así como la programación de sesiones, para organizar correctamente las proyecciones y controlar su disponibilidad.
+
+#### R.G.03. Gestión de entradas y clientes
+
+El sistema deberá permitir gestionar la venta de entradas, la asignación de butacas y la información de los clientes, incluyendo los descuentos y beneficios correspondientes a su tipo de cliente, para facilitar la compra y el control de las entradas vendidas.
+
+#### R.G.04. Gestión de trabajadores
+
+El sistema deberá permitir gestionar la información de los trabajadores del cine y sus diferentes funciones, así como llevar un registro de las ventas realizadas por cada uno, para facilitar la organización y supervisión de su actividad.
+
+#### R.G.05. Gestión de tienda y pedidos Superpremium
+
+El sistema deberá permitir gestionar el inventario de productos, registrar sus ventas y controlar los pedidos asociados a entradas de salas Superpremium, para facilitar la venta de productos y su entrega a los clientes.
+
+
 ### 3.2. Usuarios del sistema
+#### U.S.01. Cliente
+
+Persona que utiliza el sistema para consultar la cartelera, los próximos estrenos, las sesiones disponibles y la disponibilidad de butacas. También puede consultar su historial de entradas adquiridas.
+   
+#### U.S.02. Taquillero
+
+Trabajador encargado de la venta de entradas del cine. Utiliza el sistema para consultar las sesiones programadas, comprobar la disponibilidad de butacas y gestionar las entradas de los clientes.
+
+#### U.S.03. Trabajador de tienda
+
+Trabajador encargado de la venta de productos de la tienda del cine. Utiliza el sistema para consultar el inventario, controlar las existencias y revisar los pedidos de productos, incluidos los asociados a las entradas de salas Superpremium.
+
+#### U.S.04. Gerente
+
+Responsable de supervisar el funcionamiento del cine. Utiliza el sistema para consultar las ventas de entradas realizadas por los trabajadores, analizar los productos más vendidos y controlar la actividad general del establecimiento.
+
+#### U.S.05. Administrador del sistema (informático)
+
+Personal técnico encargado del mantenimiento y correcto funcionamiento del sistema de información del cine. Se encarga de administrar los usuarios y sus permisos, realizar copias de seguridad, resolver incidencias técnicas y supervisar el funcionamiento de la base de datos, para garantizar la seguridad, disponibilidad y continuidad del sistema.
+
 
 ## 4. Catálogo de requisitos
 
 ### 4.1. Requisitos funcionales
 
-#### R.F.01. Título requisito funcional
+#### RG1-RF-01. Consultar la cartelera
+Como cliente quiero consultar las películas que tengan sesiones programadas en una fecha seleccionada para elegir qué película ver.
 
-Como [tipo de usuario]
-quiero [servicio]
-para [razón]
+#### RG1-RF-02. Consultar las sesiones de una película
+Como cliente quiero consultar las sesiones disponibles de una película que haya seleccionado de la cartelera, mostrando sus horarios y salas, para elegir la sesión que mejor me convenga.
 
-**Prueba de aceptación**
-- Descripción de la primera comprobación a realizar
-- Descripción de la segunda comprobación a realizar
-- Se debe aplicar la regla de negocio R.N.XX.
-- ...
+#### RG2-RF-03. Consultar la disponibilidad de butacas de una sesión
+Como cliente quiero consultar las butacas disponibles para la sesión que he elegido, mostrando su fila y número, para seleccionar el asiento que mejor me convenga.
+
+#### RG3-RF-04. Consultar el historial de entradas de un cliente
+Como cliente quiero consultar las entradas que he adquirido, mostrando la película, fecha y hora de la sesión, precio y descuento aplicado, para llevar un registro de mis compras. (proximas).
+
+#### RG4-RF-05. Consultar las ventas de entradas realizadas por un trabajador
+Como gerente quiero consultar las entradas vendidas por un taquillero durante un intervalo de fechas, mostrando la película, sesión, precio y descuento de cada entrada, para llevar un control de las ventas realizadas por cada trabajador.
+
+#### RG5-RF-06. Consultar el inventario de productos
+Como trabajador de tienda quiero consultar los productos disponibles en la tienda, mostrando su nombre, precio y existencias, para detectar los productos que necesitan reponerse.
+
+#### RG5-RF-07. Consultar los pedidos asociados a entradas Superpremium
+Como trabajador de tienda quiero consultar los pedidos de productos asociados a entradas de sesiones celebradas en salas Superpremium, mostrando la película, fecha y hora de la sesión, los productos solicitados y sus cantidades, para preparar y gestionar los pedidos que deben entregarse en la sala.
+
+#### RG1-RF-08. Consultar los próximos estrenos
+Como cliente quiero consultar las películas cuya fecha de estreno sea posterior a la fecha actual, mostrando su título, género y fecha de estreno, para conocer las películas que llegarán próximamente al cine.
+
+#### RG5-RF-09. Consultar los productos más vendidos
+Como gerente quiero consultar los productos más vendidos durante un intervalo de fechas, mostrando las unidades vendidas y el importe generado por cada producto, para identificar los productos con mayor demanda.
+
+#### RG5-RF-10. Consultar el estado de los pedidos
+Como trabajador de tienda quiero consultar los pedidos de productos según su estado (pendiente, en preparación o entregado), mostrando la fecha y hora de cada pedido y los productos incluidos, para organizar la preparación y entrega de los pedidos.
+
+
 
 #### 4.1.1. Requisitos de información
 
-##### R.I.01. Título requisito de información
+##### R.I.01. Información de las películas
+Como gerente quiero que el sistema almacene la información de las películas, incluyendo su:
+- título
+- duración
+- género
+- fecha de estreno
+- fecha de fin de exhibición
+para gestionar el catálogo de películas del cine.
 
-Como [tipo de usuario]
-quiero [servicio]
-para [razón]
+##### R.I.02. Información de las salas
+Como gerente quiero que el sistema almacene la información de las salas, incluyendo su:
+- número
+- capacidad
+- tipo de sala
+para conocer las características de los espacios disponibles para las proyecciones.
 
-**Prueba de aceptación**
-- Descripción de la primera comprobación a realizar
-- Descripción de la segunda comprobación a realizar
-- ...
+##### R.I.03. Información de las butacas
+Como taquillero quiero que el sistema almacene la información de las butacas de cada sala, incluyendo su:
+- fila
+- número
+- estado
+para identificar los asientos y conocer sus características.
+
+##### R.I.04. Información de las sesiones
+Como gerente quiero que el sistema almacene las sesiones programadas, incluyendo su:
+- fecha
+- hora
+- película
+- sala asignada
+para organizar la programación de las proyecciones del cine.
+
+##### R.I.05. Información de las entradas
+Como taquillero quiero que el sistema almacene la información de las entradas vendidas, incluyendo su:
+- precio
+- descuento aplicado
+- sesión
+- butaca
+- trabajador que realizó la venta
+para llevar un registro de las entradas y los asientos reservados.
+
+##### R.I.06. Información de los clientes
+Como gerente quiero que el sistema almacene la información de los clientes, incluyendo su:
+- nombre
+- correo electrónico
+- fecha de nacimiento
+- puntos acumulados
+- tipo de cliente
+para identificar a los clientes y gestionar sus posibles beneficios.
+
+##### R.I.07. Información de los trabajadores
+Como gerente quiero que el sistema almacene la información de los trabajadores, incluyendo su:
+- nombre
+- correo electrónico
+- fecha de nacimiento
+- tipo de trabajador
+para identificar al personal y conocer las funciones que desempeña en el cine.
+
+##### R.I.08. Información de los productos
+Como trabajador de tienda quiero que el sistema almacene la información de los productos disponibles, incluyendo su:
+- nombre
+- descripción
+- precio
+- stock
+para gestionar las existencias de la tienda del cine.
+
+##### R.I.09. Información de las ventas de productos
+Como trabajador de tienda quiero que el sistema almacene la información de las ventas de productos, incluyendo su:
+- fecha y hora
+- importe total
+- estado del pedido
+- trabajador responsable
+para llevar un registro de las operaciones realizadas.
+
+##### R.I.10. Información de los productos incluidos en cada venta
+Como trabajador de tienda quiero que el sistema almacene 
+- los productos incluidos en cada venta
+- las unidades adquiridas
+- el precio unitario aplicado
+para conocer el detalle de cada operación y calcular correctamente su importe.
+
+
 
 #### 4.1.2. Reglas de negocio
+##### RN-01. Una butaca no puede estar reservada dos veces en la misma sesión
 
-##### R.N.01. Título regla negocio
+Una misma butaca no podrá estar asociada a más de una entrada para una misma sesión. Sin embargo, podrá reservarse para sesiones diferentes.
 
-Descripción de la regla de negocio.
+**Prueba de aceptación**
+- Comprobar que se puede registrar una entrada para una butaca que esté disponible en una sesión. 
+Resultado esperado: la operación se realiza correctamente.
+- Intentar registrar otra entrada para la misma butaca y la misma sesión. 
+Resultado esperado: el sistema rechaza la operación.
+- Comprobar que esa misma butaca puede reservarse para otra sesión diferente. 
+Resultado esperado: la operación se realiza correctamente.
+
+##### RN-02. Las entradas deben corresponder a butacas de la sala asignada
+
+Toda entrada deberá estar asociada a una butaca que pertenezca a la sala donde se celebra la sesión correspondiente.
+
+**Prueba de aceptación**
+- Intentar registrar una entrada para una sesión utilizando una butaca perteneciente a la sala asignada. 
+Resultado esperado: la operación se realiza correctamente.
+- Intentar registrar una entrada utilizando una butaca de una sala diferente. 
+Resultado esperado: el sistema rechaza la operación.
+
+##### RN-03. No se pueden programar sesiones solapadas en una misma sala
+
+No podrán programarse dos sesiones en una misma sala si sus horarios se solapan, teniendo en cuenta la duración de las películas proyectadas.
+
+**Prueba de aceptación**
+- Programar una sesión en una sala a las 17:00 para una película de 120 minutos. 
+Resultado esperado: la sesión se registra correctamente si no existe ningún conflicto.
+- Intentar programar otra sesión en esa misma sala a las 18:00 del mismo día. 
+Resultado esperado: el sistema rechaza la operación porque los horarios se solapan.
+- Programar una segunda sesión en la misma sala a las 19:00.
+Resultado esperado: la operación se realiza correctamente, al no existir solapamiento.
+- Comprobar que dos salas distintas pueden tener sesiones a la misma hora. 
+Resultado esperado: ambas sesiones se registran correctamente.
+
+##### RN-04. No se pueden vender más unidades de un producto que las disponibles
+
+La cantidad de unidades vendidas de un producto no podrá superar su stock disponible. Además, el stock no podrá ser negativo.
+
+**Prueba de aceptación**
+- Registrar un producto con 10 unidades disponibles e intentar vender 4. 
+Resultado esperado: la venta se realiza correctamente y quedan 6 unidades.
+- Intentar vender 7 unidades del mismo producto. 
+Resultado esperado: el sistema rechaza la operación porque no hay suficientes existencias.
+- Intentar establecer un stock negativo para un producto. 
+Resultado esperado: el sistema rechaza la operación.
+
+##### RN-05. El importe de una venta de productos debe calcularse correctamente
+
+El importe total de una venta de productos deberá ser igual a la suma de los importes de sus líneas de venta. Cada línea se calculará multiplicando las unidades adquiridas por su precio unitario.
+
+**Prueba de aceptación**
+- Registrar una venta con 2 refrescos a 3 € cada uno y 1 paquete de palomitas a 5 €. 
+Resultado esperado: el importe total es de 11 €.
+- Modificar las unidades de refrescos de 2 a 3. 
+Resultado esperado: el importe total se actualiza a 14 €.
+- Comprobar que una venta con varias líneas calcula correctamente la suma de todas ellas. 
+Resultado esperado: el importe mostrado coincide con la suma de los importes de cada línea.
+
+##### RN-06. Los pedidos asociados a entradas solo pueden corresponder a salas Superpremium
+
+Una venta de productos asociada a una entrada para su entrega en la butaca solo podrá corresponder a una sesión celebrada en una sala de tipo SUPER_PREMIUM.
+
+**Prueba de aceptación**
+- Asociar un pedido de productos a una entrada correspondiente a una sesión en una sala SUPER_PREMIUM. 
+Resultado esperado: la asociación se realiza correctamente.
+- Intentar asociar un pedido de productos a una entrada de una sesión en una sala BASICA o 3D. 
+Resultado esperado: el sistema rechaza la asociación.
+- Registrar una venta de productos de tienda sin asociarla a ninguna entrada. 
+Resultado esperado: la operación se realiza correctamente.
+
+##### RN-07. Los descuentos de las entradas deben ser válidos
+
+El descuento aplicado a una entrada no podrá ser negativo ni superar el precio original de la entrada. El importe final de la entrada nunca podrá ser negativo.
+
+**Prueba de aceptación**
+- Registrar una entrada con un precio de 10 € y un descuento de 2 €. 
+Resultado esperado: el importe final es de 8 €.
+- Intentar aplicar un descuento de 12 € a una entrada de 10 €. 
+Resultado esperado: el sistema rechaza la operación.
+- Intentar aplicar un descuento negativo. 
+Resultado esperado: el sistema rechaza la operación.
+- Registrar una entrada sin descuento. 
+Resultado esperado: el importe final coincide con el precio original.
+
+
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
 ### 4.3. Requisitos no funcionales (opcional)
+**RNF-01. Facilidad de uso**
+Como cliente quiero que el sistema tenga una interfaz sencilla e intuitiva para poder consultar la cartelera, las sesiones y la disponibilidad de butacas sin necesidad de conocimientos técnicos.
 
-**R.N.F. 01. Título requisito no funcional**
-Como [tipo de usuario]
-quiero [servicio]
-para [razón]
+**RNF-02. Rapidez de respuesta**
+Como cliente quiero que las consultas de películas, sesiones y butacas se muestren en un tiempo máximo de 3 segundos en condiciones normales de funcionamiento para obtener la información sin esperas prolongadas.
+
+**RNF-03. Seguridad de los datos**
+Como administrador del sistema quiero que la información personal de clientes y trabajadores esté protegida mediante mecanismos de autenticación y control de acceso para evitar que usuarios no autorizados puedan consultarla o modificarla.
+
+**RNF-04. Disponibilidad del sistema**
+Como gerente quiero que el sistema esté disponible durante el horario de apertura del cine para que los trabajadores puedan realizar sus tareas sin interrupciones.
+
+**RNF-05. Integridad de la información**
+Como gerente quiero que el sistema mantenga la información almacenada de forma consistente, incluso cuando se produzcan errores durante una operación, para evitar pérdidas de datos o registros incompletos.
+
+**RNF-06. Copias de seguridad**
+Como administrador del sistema quiero que se realice una copia de seguridad de la base de datos al menos una vez al día para poder recuperar la información en caso de fallo técnico o pérdida de datos.
+
+**RNF-07. Compatibilidad con dispositivos**
+Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas y teléfonos móviles mediante un navegador web para consultar la información del cine desde distintos dispositivos.
+
 
 -- fin entregable 1 --
 
