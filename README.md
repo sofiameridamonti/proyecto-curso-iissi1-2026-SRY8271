@@ -1,6 +1,6 @@
 # Cineápolis CINENOVA
 
-## Miembros del grupo L3-G3 (sustituir)
+## Miembros del grupo L3-G3 
 
 1. Navarro Blázquez, Reyes
 2. Mérida Montiel, Sofía
@@ -138,6 +138,7 @@ Como gerente quiero que el sistema almacene la información de las películas, i
 - género
 - fecha de estreno
 - fecha de fin de exhibición
+
 para gestionar el catálogo de películas del cine.
 
 ##### R.I.02. Información de las salas
@@ -145,6 +146,7 @@ Como gerente quiero que el sistema almacene la información de las salas, incluy
 - número
 - capacidad
 - tipo de sala
+
 para conocer las características de los espacios disponibles para las proyecciones.
 
 ##### R.I.03. Información de las butacas
@@ -152,6 +154,7 @@ Como taquillero quiero que el sistema almacene la información de las butacas de
 - fila
 - número
 - estado
+
 para identificar los asientos y conocer sus características.
 
 ##### R.I.04. Información de las sesiones
@@ -160,6 +163,7 @@ Como gerente quiero que el sistema almacene las sesiones programadas, incluyendo
 - hora
 - película
 - sala asignada
+
 para organizar la programación de las proyecciones del cine.
 
 ##### R.I.05. Información de las entradas
@@ -169,6 +173,7 @@ Como taquillero quiero que el sistema almacene la información de las entradas v
 - sesión
 - butaca
 - trabajador que realizó la venta
+
 para llevar un registro de las entradas y los asientos reservados.
 
 ##### R.I.06. Información de los clientes
@@ -178,6 +183,7 @@ Como gerente quiero que el sistema almacene la información de los clientes, inc
 - fecha de nacimiento
 - puntos acumulados
 - tipo de cliente
+
 para identificar a los clientes y gestionar sus posibles beneficios.
 
 ##### R.I.07. Información de los trabajadores
@@ -186,6 +192,7 @@ Como gerente quiero que el sistema almacene la información de los trabajadores,
 - correo electrónico
 - fecha de nacimiento
 - tipo de trabajador
+
 para identificar al personal y conocer las funciones que desempeña en el cine.
 
 ##### R.I.08. Información de los productos
@@ -194,6 +201,7 @@ Como trabajador de tienda quiero que el sistema almacene la información de los 
 - descripción
 - precio
 - stock
+
 para gestionar las existencias de la tienda del cine.
 
 ##### R.I.09. Información de las ventas de productos
@@ -202,6 +210,7 @@ Como trabajador de tienda quiero que el sistema almacene la información de las 
 - importe total
 - estado del pedido
 - trabajador responsable
+
 para llevar un registro de las operaciones realizadas.
 
 ##### R.I.10. Información de los productos incluidos en cada venta
@@ -209,6 +218,7 @@ Como trabajador de tienda quiero que el sistema almacene
 - los productos incluidos en cada venta
 - las unidades adquiridas
 - el precio unitario aplicado
+
 para conocer el detalle de cada operación y calcular correctamente su importe.
 
 
