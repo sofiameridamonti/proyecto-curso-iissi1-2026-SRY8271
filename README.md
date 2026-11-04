@@ -145,7 +145,7 @@ para gestionar el catálogo de películas del cine.
 Como gerente quiero que el sistema almacene la información de las salas, incluyendo su:
 - número
 - capacidad
-- tipo de sala
+- tipo de sala (BÁSICA, 3D, SUPER_PREMIUM)
 
 para conocer las características de los espacios disponibles para las proyecciones.
 
@@ -153,6 +153,7 @@ para conocer las características de los espacios disponibles para las proyeccio
 Como taquillero quiero que el sistema almacene la información de las butacas de cada sala, incluyendo su:
 - fila
 - número
+- estado (LIBRE, OCUPADA)
 
 para identificar los asientos y conocer sus características.
 
@@ -172,25 +173,30 @@ Como taquillero quiero que el sistema almacene la información de las entradas v
 - sesión
 - butaca
 - trabajador que realizó la venta
+- cliente que realiza la compra
 
 para llevar un registro de las entradas y los asientos reservados.
 
-##### R.I.06. Información de los clientes
-Como gerente quiero que el sistema almacene la información de los clientes, incluyendo su:
+##### R.I.06. Información de los clientes (hereda de Persona)
+Como gerente quiero que el sistema almacene la información de los clientes. Al ser una **Persona**, compartirá los datos básicos comunes:
 - nombre
-- correo electrónico
+- email (correo electrónico)
 - fecha de nacimiento
+
+Y además, almacenará sus datos específicos como cliente:
 - puntos acumulados
-- tipo de cliente
+- tipo de cliente (NORMAL, ESTUDIANTE, MAYOR_65)
 
 para identificar a los clientes y gestionar sus posibles beneficios.
 
-##### R.I.07. Información de los trabajadores
-Como gerente quiero que el sistema almacene la información de los trabajadores, incluyendo su:
+##### R.I.07. Información de los trabajadores (hereda de Persona)
+Como gerente quiero que el sistema almacene la información de los trabajadores. Al ser una **Persona**, compartirá los datos básicos comunes:
 - nombre
-- correo electrónico
+- email (correo electrónico)
 - fecha de nacimiento
-- tipo de trabajador
+
+Y además, almacenará sus datos específicos como trabajador:
+- tipo de trabajador (TAQUILLERO, TIENDA, LIMPIADOR, PROYECCIONISTA, ACOMODADOR, GERENTE)
 
 para identificar al personal y conocer las funciones que desempeña en el cine.
 
@@ -203,22 +209,23 @@ Como trabajador de tienda quiero que el sistema almacene la información de los 
 
 para gestionar las existencias de la tienda del cine.
 
-##### R.I.09. Información de las ventas de productos
-Como trabajador de tienda quiero que el sistema almacene la información de las ventas de productos, incluyendo su:
+##### R.I.09. Información de las ventas de productos (VentaProducto)
+Como trabajador de tienda quiero que el sistema almacene la información de las **Ventas de Productos** (anteriormente referidas genéricamente como pedidos), incluyendo su:
 - fecha y hora
 - importe total
-- estado del pedido
+- estado (PENDIENTE, EN_PREPARACIÓN, ENTREGADO)
 - trabajador responsable
+- entrada asociada (si corresponde a un servicio en butaca)
 
-para llevar un registro de las operaciones realizadas.
+para llevar un registro centralizado de las operaciones de tienda realizadas.
 
-##### R.I.10. Información de los productos incluidos en cada venta
-Como trabajador de tienda quiero que el sistema almacene 
-- los productos incluidos en cada venta
+##### R.I.10. Información de las líneas de venta (LineaVenta)
+Como trabajador de tienda quiero que el sistema almacene el detalle de cada VentaProducto a través de sus **Líneas de Venta**, especificando:
+- el producto incluido
 - las unidades adquiridas
 - el precio unitario aplicado
 
-para conocer el detalle de cada operación y calcular correctamente su importe.
+para conocer el desglose exacto de cada operación y permitir el cálculo correcto de su importe total.
 
 
 
@@ -488,35 +495,35 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ## 6. Matrices de trazabilidad
 
-| ID Requisito | Película | Sala | Butaca | Sesión | Entrada | Cliente | Trabajador | Producto | Pedido | LíneaPedido |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R.I.01** | X | | | | | | | | | |
-| **R.I.02** | | X | | | | | | | | |
-| **R.I.03** | | X | X | | | | | | | |
-| **R.I.04** | X | X | | X | | | | | | |
-| **R.I.05** | | | X | X | X | | X | | | |
-| **R.I.06** | | | | | | X | | | | |
-| **R.I.07** | | | | | | | X | | | |
-| **R.I.08** | | | | | | | | X | | |
-| **R.I.09** | | | | | | | X | | X | |
-| **R.I.10** | | | | | | | | X | X | X |
-| **RG1-RF-01**| X | | | X | | | | | | |
-| **RG1-RF-02**| X | X | | X | | | | | | |
-| **RG2-RF-03**| | | X | X | X | | | | | |
-| **RG3-RF-04**| X | | | X | X | X | | | | |
-| **RG4-RF-05**| X | | | X | X | | X | | | |
-| **RG5-RF-06**| | | | | | | | X | | |
-| **RG5-RF-07**| | X | | X | X | | | X | X | X |
-| **RG1-RF-08**| X | | | | | | | | | |
-| **RG5-RF-09**| | | | | | | | X | | X |
-| **RG5-RF-10**| | | | | | | | X | X | X |
-| **RN-01** | | | X | X | X | | | | | |
-| **RN-02** | | X | X | X | X | | | | | |
-| **RN-03** | X | X | | X | | | | | | |
-| **RN-04** | | | | | | | | X | | X |
-| **RN-05** | | | | | | | | X | X | X |
-| **RN-06** | | X | | X | X | | | | X | |
-| **RN-07** | | | | | X | | | | | |
+| ID Requisito | Persona | Pelicula | Sala | Butaca | Sesión | Entrada | Cliente | Trabajador | Producto | VentaProducto | LineaVenta |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **R.I.01** | | X | | | | | | | | | |
+| **R.I.02** | | | X | | | | | | | | |
+| **R.I.03** | | | X | X | | | | | | | |
+| **R.I.04** | | X | X | | X | | | | | | |
+| **R.I.05** | | | | X | X | X | | X | | | |
+| **R.I.06** | X | | | | | | X | | | | |
+| **R.I.07** | X | | | | | | | X | | | |
+| **R.I.08** | | | | | | | | | X | | |
+| **R.I.09** | | | | | | | | X | | X | |
+| **R.I.10** | | | | | | | | | X | X | X |
+| **RG1-RF-01**| | X | | | X | | | | | | |
+| **RG1-RF-02**| | X | X | | X | | | | | | |
+| **RG2-RF-03**| | | | X | X | X | | | | | |
+| **RG3-RF-04**| | X | | | X | X | X | | | | |
+| **RG4-RF-05**| | X | | | X | X | | X | | | |
+| **RG5-RF-06**| | | | | | | | | X | | |
+| **RG5-RF-07**| | | X | | X | X | | | X | X | X |
+| **RG1-RF-08**| | X | | | | | | | | | |
+| **RG5-RF-09**| | | | | | | | | X | X | X |
+| **RG5-RF-10**| | | | | | | | | X | X | X |
+| **RN-01** | | | | X | X | X | | | | | |
+| **RN-02** | | | X | X | X | X | | | | | |
+| **RN-03** | | X | X | | X | | | | | | |
+| **RN-04** | | | | | | | | | X | | X |
+| **RN-05** | | | | | | | | | X | X | X |
+| **RN-06** | | | X | | X | X | | | | X | |
+| **RN-07** | | | | | | X | | | | | |
 
 -- fin entregable 2 --
 
