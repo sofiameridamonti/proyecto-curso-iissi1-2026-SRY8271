@@ -346,7 +346,145 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ### 5.2. Escenarios de prueba
 
-- con descripción textual y diagrama de objetos UML.
+## 5. Escenarios de prueba
+
+### 5.1. Escenario de prueba 1: Venta de entradas y disponibilidad de butacas
+
+**Descripción:** El cine tiene programadas dos sesiones de una misma película. Varios clientes compran entradas y seleccionan sus butacas. Este escenario permite comprobar que una butaca no puede reservarse dos veces para una misma sesión, pero sí puede utilizarse en sesiones diferentes.
+
+#### Película
+
+| ID | Título | Duración | Género | Fecha estreno | Fecha fin |
+|---|---|---|---|---|---|
+| P01 | Viaje a Marte | 120 | Ciencia ficción | 2026-10-20 | 2026-12-15 |
+
+#### Sala
+
+| ID | numSala | capacidad | tipo |
+|---|---|---|---|
+| S01 | 1 | 50 | BASICA |
+
+#### Butaca
+
+| ID | Sala | fila | numero |
+|---|---|---|---|
+| B01 | S01 | A | 1 |
+| B02 | S01 | A | 2 |
+| B03 | S01 | A | 3 |
+
+#### Sesión
+
+| ID | Película | Sala | fecha | hora |
+|---|---|---|---|---|
+| SE01 | P01 | S01 | 2026-11-10 | 17:00 |
+| SE02 | P01 | S01 | 2026-11-10 | 20:00 |
+
+#### Cliente
+
+| ID | nombre | email | fechaNacimiento | puntos | tipo |
+|---|---|---|---|---|---|
+| C01 | Ana López | ana@ejemplo.com | 1998-05-12 | 50 | NORMAL |
+| C02 | Pablo Ruiz | pablo@ejemplo.com | 2003-08-20 | 20 | ESTUDIANTE |
+
+#### Trabajador
+
+| ID | nombre | email | fechaNacimiento | tipo |
+|---|---|---|---|---|
+| T01 | María García | maria@ejemplo.com | 1990-03-15 | TAQUILLERO |
+
+#### Entrada
+
+| ID | Sesión | Butaca | Cliente | Trabajador | precio | descuento |
+|---|---|---|---|---|---|---|
+| E01 | SE01 | B01 | C01 | T01 | 8 € | 0 € |
+| E02 | SE01 | B02 | C02 | T01 | 8 € | 2 € |
+| E03 | SE02 | B01 | C01 | T01 | 8 € | 0 € |
+
+#### Comprobaciones
+
+- **RN-01:** La butaca B01 está reservada en SE01 y SE02, lo cual es válido porque son sesiones diferentes.
+- **RN-01:** No se permite registrar otra entrada para B01 en SE01.
+- **RN-02:** Todas las butacas de las entradas pertenecen a la sala S01, donde se celebran ambas sesiones.
+- **RF-03:** En SE01, las butacas B01 y B02 están ocupadas y B03 está disponible.
+- **RF-03:** En SE02, la butaca B01 está ocupada y B02 y B03 están disponibles.
+
+---
+
+### 5.2. Escenario de prueba 2: Pedido de productos en una sala Superpremium
+
+**Descripción:** Un cliente adquiere una entrada para una sesión en una sala Superpremium y solicita productos de la tienda para recibirlos en su butaca. El escenario permite comprobar la asociación entre la entrada y el pedido, así como el cálculo del importe total.
+
+#### Película
+
+| ID | Título | Duración | Género | Fecha estreno | Fecha fin |
+|---|---|---|---|---|---|
+| P02 | El misterio del bosque | 105 | Aventura | 2026-11-01 | 2026-12-20 |
+
+#### Sala
+
+| ID | numSala | capacidad | tipo |
+|---|---|---|---|
+| S02 | 2 | 30 | SUPER_PREMIUM |
+
+#### Butaca
+
+| ID | Sala | fila | numero |
+|---|---|---|---|
+| B04 | S02 | A | 1 |
+
+#### Sesión
+
+| ID | Película | Sala | fecha | hora |
+|---|---|---|---|---|
+| SE03 | P02 | S02 | 2026-11-12 | 19:00 |
+
+#### Cliente
+
+| ID | nombre | email | fechaNacimiento | puntos | tipo |
+|---|---|---|---|---|---|
+| C01 | Ana López | ana@ejemplo.com | 1998-05-12 | 50 | NORMAL |
+
+#### Trabajador
+
+| ID | nombre | email | fechaNacimiento | tipo |
+|---|---|---|---|---|
+| T01 | María García | maria@ejemplo.com | 1990-03-15 | TAQUILLERO |
+| T02 | Carlos Martín | carlos@ejemplo.com | 1995-07-21 | TIENDA |
+
+#### Entrada
+
+| ID | Sesión | Butaca | Cliente | Trabajador | precio | descuento |
+|---|---|---|---|---|---|---|
+| E04 | SE03 | B04 | C01 | T01 | 15 € | 0 € |
+
+#### Producto
+
+| ID | nombre | descripción | precio | stock |
+|---|---|---|---|---|
+| PR01 | Palomitas grandes | Cubo de palomitas grande | 5 € | 40 |
+| PR02 | Refresco | Refresco de 500 ml | 3 € | 60 |
+
+#### VentaProducto
+
+| ID | fechaHora | importe | estado | Trabajador | Entrada |
+|---|---|---|---|---|---|
+| V01 | 2026-11-12 18:45 | 11 € | EN_PREPARACIÓN | T02 | E04 |
+
+#### LineaVenta
+
+| Venta | Producto | unidades | precioUnitario |
+|---|---|---|---|
+| V01 | PR01 | 1 | 5 € |
+| V01 | PR02 | 2 | 3 € |
+
+#### Comprobaciones
+
+- **RN-04:** La cantidad solicitada de cada producto no supera su stock disponible.
+- **RN-05:** El importe de V01 es 11 €, calculado como (1 × 5 €) + (2 × 3 €).
+- **RN-06:** El pedido V01 está asociado a E04, cuya sesión se celebra en una sala SUPER_PREMIUM.
+- **RF-07:** Se pueden consultar los productos y las cantidades asociados a la entrada E04.
+- **RF-10:** El pedido V01 aparece entre los pedidos con estado EN_PREPARACIÓN.
+
 
 ## 6. Matrices de trazabilidad
 
