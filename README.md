@@ -153,7 +153,6 @@ para conocer las características de los espacios disponibles para las proyeccio
 Como taquillero quiero que el sistema almacene la información de las butacas de cada sala, incluyendo su:
 - fila
 - número
-- estado
 
 para identificar los asientos y conocer sus características.
 
