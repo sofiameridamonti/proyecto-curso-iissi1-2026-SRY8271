@@ -351,17 +351,35 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ## 6. Matrices de trazabilidad
 
-- Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:------|:-----------|:-----------|:-----------|:-----------|
-| RI-1  | X          | X          | X          | X          |
-| RI-2  |            | X          |            | X          |
-| RF-1  |            | X          |            | X          |
-| RF-2  | X          |            | X          | X          |
-| RN-1  |            | X          |            |            |
-| RN-2  | X          | X          | X          |            |
-| ...   |            |            |            |            |
+| ID Requisito | Película | Sala | Butaca | Sesión | Entrada | Cliente | Trabajador | Producto | Pedido | LíneaPedido |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **R.I.01** | X | | | | | | | | | |
+| **R.I.02** | | X | | | | | | | | |
+| **R.I.03** | | X | X | | | | | | | |
+| **R.I.04** | X | X | | X | | | | | | |
+| **R.I.05** | | | X | X | X | | X | | | |
+| **R.I.06** | | | | | | X | | | | |
+| **R.I.07** | | | | | | | X | | | |
+| **R.I.08** | | | | | | | | X | | |
+| **R.I.09** | | | | | | | X | | X | |
+| **R.I.10** | | | | | | | | X | X | X |
+| **RG1-RF-01**| X | | | X | | | | | | |
+| **RG1-RF-02**| X | X | | X | | | | | | |
+| **RG2-RF-03**| | | X | X | X | | | | | |
+| **RG3-RF-04**| X | | | X | X | X | | | | |
+| **RG4-RF-05**| X | | | X | X | | X | | | |
+| **RG5-RF-06**| | | | | | | | X | | |
+| **RG5-RF-07**| | X | | X | X | | | X | X | X |
+| **RG1-RF-08**| X | | | | | | | | | |
+| **RG5-RF-09**| | | | | | | | X | | X |
+| **RG5-RF-10**| | | | | | | | X | X | X |
+| **RN-01** | | | X | X | X | | | | | |
+| **RN-02** | | X | X | X | X | | | | | |
+| **RN-03** | X | X | | X | | | | | | |
+| **RN-04** | | | | | | | | X | | X |
+| **RN-05** | | | | | | | | X | X | X |
+| **RN-06** | | X | | X | X | | | | X | |
+| **RN-07** | | | | | X | | | | | |
 
 -- fin entregable 2 --
 
