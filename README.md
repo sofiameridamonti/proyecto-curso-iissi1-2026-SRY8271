@@ -349,7 +349,7 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ### 5.1. Diagramas de clases UML
 
-![Diagrama del Modelo Conceptual](WhatsApp%20Image%202026-11-04%20at%2013.24.49_2.jpeg)
+<img width="1292" height="884" alt="CINEAPOLIS_CHIQUITINES_UML (2)" src="https://github.com/user-attachments/assets/fdf2c39f-823a-469f-b509-039681216de5" />
 
 ### 5.2. Escenarios de prueba
 
