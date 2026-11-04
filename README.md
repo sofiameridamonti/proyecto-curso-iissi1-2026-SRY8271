@@ -349,13 +349,11 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ### 5.1. Diagramas de clases UML
 
-- con restricciones.
+![Uploading WhatsApp Image 2026-11-04 at 13.24.49.jpeg…]()
 
 ### 5.2. Escenarios de prueba
 
-## 5. Escenarios de prueba
-
-### 5.1. Escenario de prueba 1: Venta de entradas y disponibilidad de butacas
+#### 5.2.1 Escenario de prueba 1: Venta de entradas y disponibilidad de butacas
 
 **Descripción:** El cine tiene programadas dos sesiones de una misma película. Varios clientes compran entradas y seleccionan sus butacas. Este escenario permite comprobar que una butaca no puede reservarse dos veces para una misma sesión, pero sí puede utilizarse en sesiones diferentes.
 
@@ -417,7 +415,7 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ---
 
-### 5.2. Escenario de prueba 2: Pedido de productos en una sala Superpremium
+#### 5.2.2 Escenario de prueba 2: Pedido de productos en una sala Superpremium
 
 **Descripción:** Un cliente adquiere una entrada para una sesión en una sala Superpremium y solicita productos de la tienda para recibirlos en su butaca. El escenario permite comprobar la asociación entre la entrada y el pedido, así como el cálculo del importe total.
 
