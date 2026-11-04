@@ -349,7 +349,7 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ### 5.1. Diagramas de clases UML
 
-![Uploading WhatsApp Image 2026-11-04 at 13.24.49.jpeg…]()
+![Diagrama del Modelo Conceptual](WhatsApp%20Image%202026-11-04%20at%2013.24.49_2.jpeg)
 
 ### 5.2. Escenarios de prueba
 
