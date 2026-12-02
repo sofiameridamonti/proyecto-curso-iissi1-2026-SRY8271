@@ -567,6 +567,74 @@ En el modelo conceptual se identifica una jerarquía de generalización/especial
 3. **Soporte de solapamiento (Overlapping):** Centralizar los datos comunes en `Persona` y propagar `@personaId` permite que una misma persona física sea simultáneamente cliente y trabajador del cine sin duplicar su nombre, correo electrónico o fecha de nacimiento.
 4. **Cumplimiento de 3FN y escalabilidad:** Se evitan dependencias funcionales transitivas (extrayendo además los enumerados a sus respectivas tablas catálogo) y se facilita la incorporación futura de nuevos roles o atributos específicos sin alterar la estructura base.
 
+## 8. Matriz de trazabilidad MC/SQL (opcional)
+
+A continuación se detalla la trazabilidad entre los elementos del Modelo Conceptual (entidades, asociaciones y reglas de negocio) y los elementos del Modelo Tecnológico en SQL (tablas, restricciones declarativas y disparadores).
+
+### 8.1. Catálogo de elementos SQL (Constraints y Triggers)
+
+#### Restricciones declarativas (`CONST`)
+* **CONST-01 (`UNIQUE` en `Entrada`):** Garantiza que no existan dos entradas para la misma sesión y la misma butaca (`UNIQUE(sesionId, butacaId)`), implementando **RN-01**.
+* **CONST-02 (`UNIQUE` en `Sesion`):** Impide programar dos sesiones en la misma sala exactamente a la misma fecha y hora (`UNIQUE(salaId, fecha, hora)`), como apoyo parcial a **RN-03**.
+* **CONST-03 (`UNIQUE` en `Butaca`):** Garantiza que dentro de una misma sala no existan dos butacas con la misma fila y número (`UNIQUE(salaId, fila, numero)`).
+* **CONST-04 (`UNIQUE` en `LineaVenta`):** Evita duplicar el mismo producto en líneas distintas dentro de una misma venta (`UNIQUE(ventaProductoId, productoId)`).
+* **CONST-05 (`UNIQUE` en `Sala`, `Persona` y `Producto`):** Garantiza la unicidad de claves alternativas: `numSala` en `Sala`, `email` en `Persona` y `nombre` en `Producto`.
+* **CONST-06 (`CHECK` en `Producto`):** Impide que el stock o el precio sean negativos (`CHECK (stock >= 0 AND precio >= 0)`), implementando la segunda parte de **RN-04**.
+* **CONST-07 (`CHECK` en `LineaVenta`):** Asegura que las unidades vendidas sean positivas (`CHECK (unidades > 0)`) y el precio unitario no sea negativo (`CHECK (precioUnitario >= 0)`).
+* **CONST-08 (`CHECK` en `Entrada`):** Garantiza que el precio sea mayor o igual a cero, el descuento no sea negativo y el descuento no supere al precio original (`CHECK (precio >= 0 AND descuento >= 0 AND descuento <= precio)`), implementando **RN-07**.
+* **CONST-09 (`CHECK` en `Pelicula` y `Sala`):** Valida que la duración y capacidad sean positivas (`duracion > 0`, `capacidad > 0`) y que `fechaFin >= fechaEstreno`.
+
+#### Disparadores (`TRIG`)
+* **TRIG-01 (`trg_entrada_butaca_sala` en `Entrada`):** Comprueba antes de insertar o actualizar una entrada que el `salaId` de la `Butaca` asociada coincida con el `salaId` de la `Sesion` correspondiente (**RN-02**).
+* **TRIG-02 (`trg_sesion_sin_solapamiento` en `Sesion`):** Comprueba antes de insertar o actualizar una sesión que su intervalo `[hora, hora + Pelicula.duracion]` no se solape con ninguna otra sesión programada en la misma sala y fecha (**RN-03**).
+* **TRIG-03 (`trg_linea_venta_stock` en `LineaVenta`):** Verifica antes de insertar/actualizar una línea de venta que `unidades <= Producto.stock` y actualiza automáticamente el stock disponible tras la venta (**RN-04**).
+* **TRIG-04 (`trg_venta_superpremium` en `VentaProducto`):** Comprueba antes de insertar o actualizar una venta con `entradaId IS NOT NULL` que la sala de la sesión asociada a dicha entrada sea de tipo `SUPER_PREMIUM` (**RN-06**).
+* **TRIG-05 (`trg_rol_persona_exclusivo` / `CHECK` de jerarquía en `Trabajador` y `Cliente`):** Asegura que todo registro en `Trabajador` o `Cliente` mantenga la integridad de especialización sobre `Persona`.
+
+*(Nota sobre **RN-05**: El cálculo del importe total de `VentaProducto` se resuelve mediante una vista `VistaVentasProductos` o consulta agregada `SUM(unidades * precioUnitario)` sobre `LineaVenta`, evitando almacenar atributos derivados en tabla).*
+
+---
+
+### 8.2. Matriz de trazabilidad MC / SQL
+
+| Elemento SQL \ Elemento MC | Pelicula | Sala | Butaca | Sesion | Persona | Trabajador | Cliente | Entrada | Producto | VentaProducto | LineaVenta | RN-01 | RN-02 | RN-03 | RN-04 | RN-05 | RN-06 | RN-07 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **TABLA: Pelicula** | X | | | | | | | | | | | | | | | | | |
+| **TABLA: Sala** | | X | | | | | | | | | | | | | | | | |
+| **TABLA: TipoSala** | | X | | | | | | | | | | | | | | | | |
+| **TABLA: Butaca** | | X | X | | | | | | | | | | | | | | | |
+| **TABLA: Sesion** | X | X | | X | | | | | | | | | | | | | | |
+| **TABLA: Persona** | | | | | X | | | | | | | | | | | | | |
+| **TABLA: Trabajador** | | | | | X | X | | | | | | | | | | | | |
+| **TABLA: TipoTrabajador** | | | | | | X | | | | | | | | | | | | |
+| **TABLA: Cliente** | | | | | X | | X | | | | | | | | | | | |
+| **TABLA: TipoCliente** | | | | | | | X | | | | | | | | | | | |
+| **TABLA: Entrada** | | | X | X | | X | X | X | | | | | | | | | | |
+| **TABLA: Producto** | | | | | | | | | X | | | | | | | | | |
+| **TABLA: VentaProducto** | | | | | | X | | X | | X | | | | | | | | |
+| **TABLA: EstadoPedido** | | | | | | | | | | X | | | | | | | | |
+| **TABLA: LineaVenta** | | | | | | | | | X | X | X | | | | | | | |
+| **VISTA: VistaVentasProductos** | | | | | | | | | | X | X | | | | | X | | |
+| **CONST-01 (`UNIQUE` Entrada)** | | | X | X | | | | X | | | | X | | | | | | |
+| **CONST-02 (`UNIQUE` Sesion)** | | X | | X | | | | | | | | | | X | | | | |
+| **CONST-03 (`UNIQUE` Butaca)** | | X | X | | | | | | | | | | | | | | | |
+| **CONST-04 (`UNIQUE` LineaVenta)** | | | | | | | | | X | X | X | | | | | | | |
+| **CONST-05 (`UNIQUE` AKs)** | | X | | | X | | | | X | | | | | | | | | |
+| **CONST-06 (`CHECK` Producto)** | | | | | | | | | X | | | | | | X | | | |
+| **CONST-07 (`CHECK` LineaVenta)** | | | | | | | | | | | X | | | | | | | |
+| **CONST-08 (`CHECK` Entrada)** | | | | | | | | X | | | | | | | | | | X |
+| **CONST-09 (`CHECK` Pelicula/Sala)** | X | X | | | | | | | | | | | | | | | | |
+| **TRIG-01 (`trg_entrada_butaca_sala`)** | | X | X | X | | | | X | | | | | X | | | | | |
+| **TRIG-02 (`trg_sesion_sin_solapamiento`)** | X | X | | X | | | | | | | | | | X | | | | |
+| **TRIG-03 (`trg_linea_venta_stock`)** | | | | | | | | | X | | X | | | | X | | | |
+| **TRIG-04 (`trg_venta_superpremium`)** | | X | | X | | | | X | | X | | | | | | | X | |
+| **TRIG-05 (`trg_rol_persona`)** | | | | | X | X | X | | | | | | | | | | | |
+
+Se consideran todo tipo de constraints declarativas (aquellas definidas durante el `CREATE TABLE`).
+
+-- fin entregable 3 --
+
+---- AUN NO LO BORRO
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
 - Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
