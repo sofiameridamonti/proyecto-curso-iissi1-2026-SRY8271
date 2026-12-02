@@ -528,20 +528,35 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 ## 7. Modelo relacional en 3FN
 
 Pelicula(!id, titulo, duracion, genero, fechaEstreno, fechaFin)
+
 Sala(!id, #numSala, capacidad, @tipoSalaId)
+
 TipoSala(!id, nombre)
+
 Butaca(!id, #(@salaId, fila, numero))
+
 Sesion(!id, @peliculaId, #(@salaId, fecha, hora))
+
 Persona(!id, nombre, #email, fechaNacimiento)
+
 Trabajador(!id, @personaId, @tipoTrabajadorId)
+
 TipoTrabajador(!id, nombre)
+
 Cliente(!id, @personaId, puntos, @tipoClienteId)
+
 TipoCliente(!id, nombre)
+
 Entrada(!id, #(@sesionId, @butacaId), @clienteId, @trabajadorId, precio, descuento)
+
 Producto(!id, #nombre, descripcion, precio, stock)
+
 VentaProducto(!id, @trabajadorId, @entradaId, fechaHora, @estadoPedidoId)
+
 EstadoPedido(!id, nombre)
+
 LineaVenta(!id, #(@ventaProductoId, @productoId), unidades, precioUnitario)
+
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
