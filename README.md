@@ -527,41 +527,30 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 ## 7. Modelo relacional en 3FN
 
-Las relaciones obtenidas al aplicar la transformación del modelo conceptual (indicando **Clave Primaria** subrayada mediante etiquetas HTML `<ins>` y *Claves Foráneas* en cursiva) son las siguientes:
-
-* **Peliculas** (<ins>idPelicula</ins>, titulo, duracion, genero, fechaEstreno, fechaFin)
-* **Salas** (<ins>idSala</ins>, numSala, capacidad, tipo)
-  * *Nota:* `numSala` es clave alternativa (AK). `tipo` toma valores del dominio `{BASICA, 3D, SUPER_PREMIUM}`.
-* **Butacas** (<ins>idButaca</ins>, *idSala*, fila, numero)
-  * *Nota:* Entidad débil por composición con `Salas`. `(idSala, fila, numero)` es clave alternativa (AK). El atributo derivado `/estadoButaca` no se almacena para evitar redundancia, calculándose dinámicamente según las entradas emitidas por sesión.
-* **Sesiones** (<ins>idSesion</ins>, *idPelicula*, *idSala*, fecha, hora)
-  * *Nota:* `(idSala, fecha, hora)` es clave alternativa (AK) como apoyo al control de solapamientos.
-* **Personas** (<ins>idPersona</ins>, nombre, email, fechaNacimiento)
-  * *Nota:* `email` es clave alternativa (AK).
-* **Trabajadores** (<ins>*idPersona*</ins>, tipo)
-  * *Nota:* `tipo` toma valores del dominio `{TAQUILLERO, TIENDA, LIMPIADOR, PROYECCIONISTA, ACOMODADOR, GERENTE}`.
-* **Clientes** (<ins>*idPersona*</ins>, puntos, tipo)
-  * *Nota:* `tipo` toma valores del dominio `{NORMAL, ESTUDIANTE, MAYOR_65}`.
-* **Entradas** (<ins>idEntrada</ins>, *idSesion*, *idButaca*, *idCliente*, *idTrabajador*, precio, descuento)
-  * *Nota:* `(idSesion, idButaca)` es clave alternativa (AK) para garantizar que una butaca no se reserve dos veces en la misma sesión (RN-01).
-* **Productos** (<ins>idProducto</ins>, nombre, descripcion, precio, stock)
-  * *Nota:* `nombre` es clave alternativa (AK).
-* **VentasProductos** (<ins>idVentaProducto</ins>, *idTrabajador*, *idEntrada*, fechaHora, estado)
-  * *Nota:* `idEntrada` admite valores nulos (`0..1`). `estado` toma valores del dominio `{PENDIENTE, EN_PREPARACION, ENTREGADO}`. El atributo derivado `/importe` se omite para mantener la 3FN y evitar anomalías de actualización.
-* **LineasVenta** (<ins>*idVentaProducto*, *idProducto*</ins>, unidades, precioUnitario)
-  * *Nota:* Resuelve la relación N:M (`Contiene`) entre `VentaProducto` y `Producto`. Se conserva `precioUnitario` para registrar el precio histórico en el momento de la venta, evitando dependencias transitivas con el precio actual del catálogo.
-
----
+Pelicula(!id, titulo, duracion, genero, fechaEstreno, fechaFin)
+Sala(!id, #numSala, capacidad, @tipoSalaId)
+TipoSala(!id, nombre)
+Butaca(!id, #(@salaId, fila, numero))
+Sesion(!id, @peliculaId, #(@salaId, fecha, hora))
+Persona(!id, nombre, #email, fechaNacimiento)
+Trabajador(!id, @personaId, @tipoTrabajadorId)
+TipoTrabajador(!id, nombre)
+Cliente(!id, @personaId, puntos, @tipoClienteId)
+TipoCliente(!id, nombre)
+Entrada(!id, #(@sesionId, @butacaId), @clienteId, @trabajadorId, precio, descuento)
+Producto(!id, #nombre, descripcion, precio, stock)
+VentaProducto(!id, @trabajadorId, @entradaId, fechaHora, @estadoPedidoId)
+EstadoPedido(!id, nombre)
+LineaVenta(!id, #(@ventaProductoId, @productoId), unidades, precioUnitario)
 
 ### 7.1. Justificación de la estrategia de transformación de jerarquías
 
-En el modelo conceptual se identifica una jerarquía de generalización/especialización donde la superclase **Persona** se especializa en las subclases **Trabajador** y **Cliente**. Para su transformación al modelo relacional se ha optado por la **estrategia de una relación por cada clase (superclase y subclases)** por las siguientes razones:
+En el modelo conceptual se identifica una jerarquía de generalización/especialización donde la superclase **Persona** se especializa en las subclases **Trabajador** y **Cliente**. Para su paso a tablas se ha optado por la **estrategia de una relación por cada clase (superclase y subclases)** por las siguientes razones:
 
-1. **Eliminación de valores nulos:** Cada subclase incorpora atributos propios y disjuntos (`tipo` en *Trabajador*; `puntos` y `tipo` en *Cliente*). Unificar todas las clases en una única tabla (`Personas`) provocaría numerosos campos nulos por registro.
-2. **Integridad referencial estricta:** Permite que las tablas `Entradas` y `VentasProductos` referencien de forma explícita al rol correspondiente (`idCliente` a `Clientes` e `idTrabajador` a `Trabajadores`), impidiendo a nivel de esquema que un cliente actúe como gestor de una venta.
-3. **Soporte de solapamiento (Overlapping):** Al centralizar los datos comunes en `Personas` y propagar su clave primaria hacia las subclases, una misma persona física puede ser simultáneamente cliente y trabajador del cine sin duplicar su nombre, correo electrónico o fecha de nacimiento.
-4. **Cumplimiento de 3FN y escalabilidad:** Se evitan dependencias funcionales transitivas y se facilita la incorporación futura de nuevos roles o atributos específicos sin alterar la estructura base.
-
+1. **Eliminación de valores nulos:** Cada subclase incorpora atributos propios y disjuntos (`tipoTrabajador` en `Trabajador`; `puntos` y `tipoCliente` en `Cliente`). Unificar todas las clases en una única tabla (`Persona`) obligaría a mantener múltiples campos nulos por registro.
+2. **Integridad referencial estricta:** Al separar las tablas, las claves foráneas `@clienteId` y `@trabajadorId` apuntan directamente a `Cliente` y `Trabajador` respectivamente, garantizando a nivel de esquema que un cliente no pueda figurar como gestor de una venta ni un trabajador comprar sin perfil de cliente.
+3. **Soporte de solapamiento (Overlapping):** Centralizar los datos comunes en `Persona` y propagar `@personaId` permite que una misma persona física sea simultáneamente cliente y trabajador del cine sin duplicar su nombre, correo electrónico o fecha de nacimiento.
+4. **Cumplimiento de 3FN y escalabilidad:** Se evitan dependencias funcionales transitivas (extrayendo además los enumerados a sus respectivas tablas catálogo) y se facilita la incorporación futura de nuevos roles o atributos específicos sin alterar la estructura base.
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
 
