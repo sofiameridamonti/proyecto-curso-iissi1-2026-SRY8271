@@ -6,13 +6,13 @@ Lista ordenada por dependencias. Los procedimientos realizan operaciones de inse
 
 En [`1.scripts_tablas_restricciones.sql`](./1.scripts_tablas_restricciones.sql):
 
-- [ ] Añadir `fechaHora` a `Entrada`, con valor predeterminado actual. Es necesaria para consultar cuándo se vendieron las entradas en un intervalo, como pide RF-05.
+- [x] Añadir `fechaHora` a `Entrada`, con valor predeterminado actual. Es necesaria para consultar cuándo se vendieron las entradas en un intervalo, como pide RF-05.
 
 ## 2. Crear las funciones
 
 En [`2.scripts_funciones_procedimientos.sql`](./2.scripts_funciones_procedimientos.sql):
 
-- [ ] `fn_precio_final_entrada(precio, descuento)`: devuelve el precio final de una entrada.
+- [x] `fn_precio_final_entrada(precio, idCliente)`: devuelve el precio final con el descuento correspondiente al tipo de cliente.
 - [ ] `fn_butacas_libres(idSesion)`: devuelve el número de butacas libres para una sesión.
 - [ ] `fn_ocupacion_sesion(idSesion)`: devuelve el porcentaje de ocupación de una sesión.
 - [ ] `fn_entradas_cliente(idCliente)`: devuelve cuántas entradas ha adquirido un cliente.

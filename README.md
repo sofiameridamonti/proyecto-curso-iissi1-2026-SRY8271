@@ -304,11 +304,17 @@ Resultado esperado: la operación se realiza correctamente.
 
 ##### RN-07. Los descuentos de las entradas deben ser válidos
 
-El descuento aplicado a una entrada no podrá ser negativo ni superar el precio original de la entrada. El importe final de la entrada nunca podrá ser negativo.
+El descuento aplicado a una entrada no podrá ser negativo ni superar el precio original de la entrada. El importe final de la entrada nunca podrá ser negativo. Al calcular el precio final, se aplicará un descuento del 30 % a clientes de tipo `MAYOR_65` y del 20 % a clientes de tipo `ESTUDIANTE`. Los clientes de tipo `NORMAL` no tendrán descuento.
 
 **Prueba de aceptación**
 - Registrar una entrada con un precio de 10 € y un descuento de 2 €. 
 Resultado esperado: el importe final es de 8 €.
+- Calcular el precio de una entrada de 10 € para un cliente de tipo `MAYOR_65`. 
+Resultado esperado: se aplica un descuento del 30 % y el precio final es de 7 €.
+- Calcular el precio de una entrada de 10 € para un cliente tipo `ESTUDIANTE`. 
+Resultado esperado: se aplica un descuento del 20 % y el precio final es de 8 €.
+- Calcular el precio de una entrada para un cliente tipo `NORMAL`. 
+Resultado esperado: no se aplica descuento y el precio final coincide con el original.
 - Intentar aplicar un descuento de 12 € a una entrada de 10 €. 
 Resultado esperado: el sistema rechaza la operación.
 - Intentar aplicar un descuento negativo. 
