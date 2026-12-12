@@ -45,19 +45,19 @@ RN-01 y RN-07 ya están cubiertas por `UNIQUE` y `CHECK`, así que no hace falta
 
 En [`3.scripts_cursores_consultas.sql`](./3.scripts_cursores_consultas.sql), crear primero las vistas y después las consultas que las usen:
 
-- [ ] `VistaCartelera`: películas, sesiones y salas; las consultas pueden filtrarla por fecha.
-- [ ] `VistaDisponibilidadButacas`: butacas de las sesiones e indicador de disponibilidad.
-- [ ] `VistaDetallePedidos`: pedido, estado, entrada asociada y productos.
-- [ ] **RF-01:** cartelera para una fecha.
-- [ ] **RF-02:** sesiones futuras de una película.
-- [ ] **RF-03:** butacas disponibles de una sesión.
-- [ ] **RF-04:** historial de entradas de un cliente.
-- [ ] **RF-05:** entradas vendidas por un trabajador en un intervalo.
-- [ ] **RF-06:** inventario de productos.
-- [ ] **RF-07:** pedidos asociados a entradas Superpremium.
-- [ ] **RF-08:** próximos estrenos.
-- [ ] **RF-09:** productos más vendidos en un intervalo, con unidades e importe.
-- [ ] **RF-10:** pedidos filtrados por estado, con sus productos.
+- [x] `VistaCartelera`: películas, sesiones y salas; las consultas pueden filtrarla por fecha.
+- [x] `VistaDisponibilidadButacas`: butacas de las sesiones e indicador de disponibilidad.
+- [x] `VistaDetallePedidos`: pedido, estado, entrada asociada y productos.
+- [x] **RF-01:** cartelera para una fecha.
+- [x] **RF-02:** sesiones futuras de una película.
+- [x] **RF-03:** butacas disponibles de una sesión.
+- [x] **RF-04:** historial de entradas de un cliente.
+- [x] **RF-05:** entradas vendidas por un trabajador en un intervalo.
+- [x] **RF-06:** inventario de productos.
+- [x] **RF-07:** pedidos asociados a entradas Superpremium.
+- [x] **RF-08:** próximos estrenos.
+- [x] **RF-09:** productos más vendidos en un intervalo, con unidades e importe.
+- [x] **RF-10:** pedidos filtrados por estado, con sus productos.
 
 ## 6. Poblar y comprobar el conjunto
 
