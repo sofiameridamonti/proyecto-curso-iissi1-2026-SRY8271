@@ -53,6 +53,7 @@ END//
 
 DELIMITER ;
 
+
 --  devuelve el número de butacas libres para una sesión.
 DELIMITER //
 
@@ -99,6 +100,203 @@ BEGIN
     END IF;
 
     RETURN v_ocupacion;
+END //
+
+DELIMITER ;
+
+-- devuelve el numero de entradas adquiridas por un cliente
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION fn_entradas_cliente(p_idCliente INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_entradas INT;
+
+    SELECT COUNT(id)
+    INTO v_entradas
+    FROM Entrada
+    WHERE idCliente = p_idCliente;
+
+    RETURN v_entradas;
+END //
+
+DELIMITER ;
+
+
+-- devuelve las unidades vendidas de un producto durante un intervalo.
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION fn_unidades_producto_vendidas(
+    p_idProducto INT,
+    p_desde DATE,
+    p_hasta DATE
+)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_unidades INT;
+
+    SELECT SUM(lv.unidades)
+    INTO v_unidades FROM LineaVenta lv
+    JOIN VentaProducto vp ON lv.idVenta = vp.id
+    WHERE lv.idProducto = p_idProducto
+        AND DATE(vp.fechaHora) BETWEEN p_desde AND p_hasta;
+
+    IF v_unidades IS NULL THEN
+        SET v_unidades = 0;
+    END IF;
+
+    RETURN v_unidades;
+END //
+
+DELIMITER ;
+
+
+
+
+
+
+
+-- PROCEDURES
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE sp_comprar_entrada(
+    IN p_idSesion INT,
+    IN p_idButaca INT,
+    IN p_idCliente INT,
+    IN p_idTrabajador INT,
+    IN p_precio DECIMAL(6,2),
+    IN p_descuento DECIMAL(6,2)
+)
+BEGIN
+
+    INSERT INTO Entrada (
+        idSesion,
+        idButaca,
+        idCliente,
+        idTrabajador,
+        precio,
+        descuento
+    )
+    VALUES (
+        p_idSesion,
+        p_idButaca,
+        p_idCliente,
+        p_idTrabajador,
+        p_precio,
+        p_descuento
+    );
+
+END //
+
+DELIMITER ;
+
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE sp_programar_sesion(
+    IN p_idPelicula INT,
+    IN p_idSala INT,
+    IN p_fecha DATE,
+    IN p_hora TIME
+)
+BEGIN
+
+    INSERT INTO Sesion (
+        idPelicula,
+        idSala,
+        fecha,
+        hora
+    )
+    VALUES (
+        p_idPelicula,
+        p_idSala,
+        p_fecha,
+        p_hora
+    );
+
+END //
+
+DELIMITER ;
+
+-- cambiar estado de un pedido
+
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE sp_cambiar_estado_pedido(
+    IN p_idVenta INT,
+    IN p_nuevoEstado ENUM(
+        'PENDIENTE',
+        'EN_PREPARACIÓN',
+        'ENTREGADO'
+    )
+)
+BEGIN
+
+    UPDATE VentaProducto
+    SET estado = p_nuevoEstado
+    WHERE id = p_idVenta;
+
+END //
+
+DELIMITER ;
+
+
+
+
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE sp_registrar_compra_producto(
+    IN p_idTrabajador INT,
+    IN p_idEntrada INT,
+    IN p_idProducto INT,
+    IN p_unidades INT
+)
+BEGIN
+    DECLARE v_precio DECIMAL(6,2);
+    DECLARE v_idVenta INT;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    SELECT precio
+    INTO v_precio
+    FROM Producto
+    WHERE id = p_idProducto;
+
+    INSERT INTO VentaProducto (
+        idTrabajador,
+        idEntrada
+    )
+    VALUES (
+        p_idTrabajador,
+        p_idEntrada
+    );
+
+    SET v_idVenta = LAST_INSERT_ID();
+
+    INSERT INTO LineaVenta (
+        idVenta,
+        idProducto,
+        unidades,
+        precioUnitario
+    )
+    VALUES (
+        v_idVenta,
+        p_idProducto,
+        p_unidades,
+        v_precio
+    );
+
+    COMMIT;
+
 END //
 
 DELIMITER ;

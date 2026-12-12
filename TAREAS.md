@@ -15,17 +15,17 @@ En [`2.scripts_funciones_procedimientos.sql`](./2.scripts_funciones_procedimient
 - [x] `fn_precio_final_entrada(precio, idCliente)`: devuelve el precio final con el descuento correspondiente al tipo de cliente.
 - [x] `fn_butacas_libres(idSesion)`: devuelve el número de butacas libres para una sesión.
 - [x] `fn_ocupacion_sesion(idSesion)`: devuelve el porcentaje de ocupación de una sesión.
-- [ ] `fn_entradas_cliente(idCliente)`: devuelve cuántas entradas ha adquirido un cliente.
-- [ ] `fn_unidades_producto_vendidas(idProducto, desde, hasta)`: devuelve las unidades vendidas de un producto durante un intervalo.
+- [x] `fn_entradas_cliente(idCliente)`: devuelve cuántas entradas ha adquirido un cliente.
+- [x] `fn_unidades_producto_vendidas(idProducto, desde, hasta)`: devuelve las unidades vendidas de un producto durante un intervalo.
 
 ## 3. Crear los procedimientos de acción
 
 En [`2.scripts_funciones_procedimientos.sql`](./2.scripts_funciones_procedimientos.sql):
 
-- [ ] `sp_comprar_entrada(...)`: registra una entrada con su sesión, butaca, cliente, trabajador, precio y descuento.
-- [ ] `sp_programar_sesion(...)`: añade una sesión para una película en una sala y horario.
-- [ ] `sp_registrar_compra_producto(idTrabajador, idEntrada, idProducto, unidades)`: registra en una transacción una venta nueva y sus líneas, usando el precio actual del producto. Una compra ya registrada no se modifica; otra compra crea otro `VentaProducto`.
-- [ ] `sp_cambiar_estado_pedido(idVenta, nuevoEstado)`: actualiza el estado del pedido.
+- [x] `sp_comprar_entrada(...)`: registra una entrada con su sesión, butaca, cliente, trabajador, precio y descuento.
+- [x] `sp_programar_sesion(...)`: añade una sesión para una película en una sala y horario.
+- [x] `sp_registrar_compra_producto(idTrabajador, idEntrada, idProducto, unidades)`: registra en una transacción una venta nueva y sus líneas, usando el precio actual del producto. Una compra ya registrada no se modifica; otra compra crea otro `VentaProducto`.
+- [x] `sp_cambiar_estado_pedido(idVenta, nuevoEstado)`: actualiza el estado del pedido.
 
 Los procedimientos pueden definirse antes que los triggers; se ejecutarán cuando ya estén instalados. Evitar que el procedimiento y un trigger actualicen el stock o el importe por duplicado.
 
