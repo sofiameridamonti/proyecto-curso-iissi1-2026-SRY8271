@@ -33,11 +33,11 @@ Los procedimientos pueden definirse antes que los triggers; se ejecutarán cuand
 
 En [`4.scripts_triggers.sql`](./4.scripts_triggers.sql):
 
-- [ ] **RN-02:** impedir entradas en una butaca que no pertenezca a la sala de la sesión.
-- [ ] **RN-03:** impedir programar sesiones que se solapen en una sala.
-- [ ] **RN-06:** impedir pedidos asociados a entradas de salas que no sean `SUPER_PREMIUM`.
-- [ ] **RN-04:** comprobar y descontar el stock al insertar una línea de venta.
-- [ ] **RN-05:** recalcular `VentaProducto.importe` al insertar cada línea de venta.
+- [x] **RN-02:** impedir entradas en una butaca que no pertenezca a la sala de la sesión.
+- [x] **RN-03:** impedir programar sesiones que se solapen en una sala.
+- [x] **RN-06:** impedir pedidos asociados a entradas de salas que no sean `SUPER_PREMIUM`.
+- [x] **RN-04:** comprobar y descontar el stock al insertar una línea de venta.
+- [x] **RN-05:** recalcular `VentaProducto.importe` al insertar cada línea de venta.
 
 RN-01 y RN-07 ya están cubiertas por `UNIQUE` y `CHECK`, así que no hace falta crear triggers para ellas.
 
@@ -63,7 +63,7 @@ En [`3.scripts_cursores_consultas.sql`](./3.scripts_cursores_consultas.sql), cre
 
 En [`5.script_poblado_tablas.sql`](./5.script_poblado_tablas.sql) y al probar la base de datos:
 
-- [ ] Actualizar los datos de prueba para incluir la nueva fecha y hora de venta de las entradas.
+- [x] Actualizar los datos de prueba para incluir la nueva fecha y hora de venta de las entradas.
 - [ ] Comprobar que comprar una entrada válida funciona y que se rechazan butacas ocupadas, butacas de otra sala y descuentos inválidos.
 - [ ] Comprobar que se acepta una sesión sin conflictos y se rechaza una solapada.
 - [ ] Comprobar pedidos Superpremium y rechazar la asociación a una entrada de otra clase de sala.
