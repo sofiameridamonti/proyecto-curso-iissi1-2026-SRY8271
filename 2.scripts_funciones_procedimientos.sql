@@ -52,3 +52,53 @@ BEGIN
 END//
 
 DELIMITER ;
+
+--  devuelve el número de butacas libres para una sesión.
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION fn_butacas_libres(p_idSesion INT)
+RETURNS INT
+READS SQL DATA
+BEGIN
+    DECLARE v_butacas_libres INT;
+
+    SELECT COUNT(b.id) INTO v_butacas_libres
+    FROM Sesion se
+    JOIN Butaca b ON b.idSala = se.idSala
+    LEFT JOIN Entrada e ON e.idButaca = b.id AND e.idSesion = se.id --conserva todas las butacas, las que no tienen entrada asociada tendrán e.id IS NULL
+    WHERE se.id = p_idSesion AND e.id IS NULL;
+
+    RETURN v_butacas_libres;
+END //
+
+DELIMITER ;
+
+-- Devuelve el porcentaje de ocupación de una sesión.
+DELIMITER //
+
+CREATE OR REPLACE FUNCTION fn_ocupacion_sesion(p_idSesion INT)
+RETURNS DECIMAL(5,2)
+READS SQL DATA
+BEGIN
+    DECLARE v_ocupacion DECIMAL(5,2);
+    DECLARE v_totales INT;
+    DECLARE v_ocupadas INT;
+
+    SELECT COUNT(b.id), COUNT(e.id)
+    INTO v_totales, v_ocupadas
+    FROM Sesion se
+    JOIN Butaca b ON b.idSala = se.idSala
+    LEFT JOIN Entrada e ON e.idButaca = b.id 
+                        AND e.idSesion = se.id
+    WHERE se.id = p_idSesion;
+
+    IF v_totales > 0 THEN
+        SET v_ocupacion = (v_ocupadas / v_totales) * 100;
+    ELSE
+        SET v_ocupacion = 0;
+    END IF;
+
+    RETURN v_ocupacion;
+END //
+
+DELIMITER ;

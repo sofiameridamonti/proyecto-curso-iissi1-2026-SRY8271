@@ -13,8 +13,8 @@ En [`1.scripts_tablas_restricciones.sql`](./1.scripts_tablas_restricciones.sql):
 En [`2.scripts_funciones_procedimientos.sql`](./2.scripts_funciones_procedimientos.sql):
 
 - [x] `fn_precio_final_entrada(precio, idCliente)`: devuelve el precio final con el descuento correspondiente al tipo de cliente.
-- [ ] `fn_butacas_libres(idSesion)`: devuelve el número de butacas libres para una sesión.
-- [ ] `fn_ocupacion_sesion(idSesion)`: devuelve el porcentaje de ocupación de una sesión.
+- [x] `fn_butacas_libres(idSesion)`: devuelve el número de butacas libres para una sesión.
+- [x] `fn_ocupacion_sesion(idSesion)`: devuelve el porcentaje de ocupación de una sesión.
 - [ ] `fn_entradas_cliente(idCliente)`: devuelve cuántas entradas ha adquirido un cliente.
 - [ ] `fn_unidades_producto_vendidas(idProducto, desde, hasta)`: devuelve las unidades vendidas de un producto durante un intervalo.
 
