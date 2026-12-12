@@ -164,7 +164,7 @@ ORDER BY e.fechaHoraCompra, e.id;
 -- RF-06: inventario de productos.
 SELECT id, nombre, descripcion, precio, stock
 FROM Producto
-ORDER BY nombre;
+ORDER BY stock ASC;
 
 -- RF-07: pedidos asociados a entradas de sesiones en salas Superpremium.
 SELECT

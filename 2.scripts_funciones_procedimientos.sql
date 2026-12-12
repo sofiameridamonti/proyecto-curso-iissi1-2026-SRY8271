@@ -66,7 +66,7 @@ BEGIN
     SELECT COUNT(b.id) INTO v_butacas_libres
     FROM Sesion se
     JOIN Butaca b ON b.idSala = se.idSala
-    LEFT JOIN Entrada e ON e.idButaca = b.id AND e.idSesion = se.id --conserva todas las butacas, las que no tienen entrada asociada tendrán e.id IS NULL
+    LEFT JOIN Entrada e ON e.idButaca = b.id AND e.idSesion = se.id  -- conserva todas las butacas, las que no tienen entrada asociada tendrán e.id IS NULL
     WHERE se.id = p_idSesion AND e.id IS NULL;
 
     RETURN v_butacas_libres;
