@@ -363,53 +363,8 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 **Descripción:** El cine tiene programadas dos sesiones de una misma película. Varios clientes compran entradas y seleccionan sus butacas. Este escenario permite comprobar que una butaca no puede reservarse dos veces para una misma sesión, pero sí puede utilizarse en sesiones diferentes.
 
-#### Película
+![Uploading Escenarios de prueba 1-CINEAPOLIS_CHIQUITINES_UML.jpg…]()
 
-| ID | Título | Duración | Género | Fecha estreno | Fecha fin |
-|---|---|---|---|---|---|
-| P01 | Viaje a Marte | 120 | Ciencia ficción | 2026-10-20 | 2026-12-15 |
-
-#### Sala
-
-| ID | numSala | capacidad | tipo |
-|---|---|---|---|
-| S01 | 1 | 50 | BASICA |
-
-#### Butaca
-
-| ID | Sala | fila | numero |
-|---|---|---|---|
-| B01 | S01 | A | 1 |
-| B02 | S01 | A | 2 |
-| B03 | S01 | A | 3 |
-
-#### Sesión
-
-| ID | Película | Sala | fecha | hora |
-|---|---|---|---|---|
-| SE01 | P01 | S01 | 2026-11-10 | 17:00 |
-| SE02 | P01 | S01 | 2026-11-10 | 20:00 |
-
-#### Cliente
-
-| ID | nombre | email | fechaNacimiento | puntos | tipo |
-|---|---|---|---|---|---|
-| C01 | Ana López | ana@ejemplo.com | 1998-05-12 | 50 | NORMAL |
-| C02 | Pablo Ruiz | pablo@ejemplo.com | 2003-08-20 | 20 | ESTUDIANTE |
-
-#### Trabajador
-
-| ID | nombre | email | fechaNacimiento | tipo |
-|---|---|---|---|---|
-| T01 | María García | maria@ejemplo.com | 1990-03-15 | TAQUILLERO |
-
-#### Entrada
-
-| ID | Sesión | Butaca | Cliente | Trabajador | precio | descuento |
-|---|---|---|---|---|---|---|
-| E01 | SE01 | B01 | C01 | T01 | 8 € | 0 € |
-| E02 | SE01 | B02 | C02 | T01 | 8 € | 2 € |
-| E03 | SE02 | B01 | C01 | T01 | 8 € | 0 € |
 
 #### Comprobaciones
 
