@@ -363,8 +363,7 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 **Descripción:** El cine tiene programadas dos sesiones de una misma película. Varios clientes compran entradas y seleccionan sus butacas. Este escenario permite comprobar que una butaca no puede reservarse dos veces para una misma sesión, pero sí puede utilizarse en sesiones diferentes.
 
-![Uploading Escenarios de prueba 1-CINEAPOLIS_CHIQUITINES_UML.jpg…]()
-
+ <img width="1269" height="921" alt="Escenarios de prueba 1-CINEAPOLIS_CHIQUITINES_UML" src="https://github.com/user-attachments/assets/ddcc1748-61c8-4ce2-baa4-b207d17053fa" />
 
 #### Comprobaciones
 
