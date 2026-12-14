@@ -376,68 +376,7 @@ Como cliente quiero que el sistema pueda utilizarse desde ordenadores, tabletas 
 
 **Descripción:** Un cliente adquiere una entrada para una sesión en una sala Superpremium y solicita productos de la tienda para recibirlos en su butaca. El escenario permite comprobar la asociación entre la entrada y el pedido, así como el cálculo del importe total.
 
-#### Película
-
-| ID | Título | Duración | Género | Fecha estreno | Fecha fin |
-|---|---|---|---|---|---|
-| P02 | El misterio del bosque | 105 | Aventura | 2026-11-01 | 2026-12-20 |
-
-#### Sala
-
-| ID | numSala | capacidad | tipo |
-|---|---|---|---|
-| S02 | 2 | 30 | SUPER_PREMIUM |
-
-#### Butaca
-
-| ID | Sala | fila | numero |
-|---|---|---|---|
-| B04 | S02 | A | 1 |
-
-#### Sesión
-
-| ID | Película | Sala | fecha | hora |
-|---|---|---|---|---|
-| SE03 | P02 | S02 | 2026-11-12 | 19:00 |
-
-#### Cliente
-
-| ID | nombre | email | fechaNacimiento | puntos | tipo |
-|---|---|---|---|---|---|
-| C01 | Ana López | ana@ejemplo.com | 1998-05-12 | 50 | NORMAL |
-
-#### Trabajador
-
-| ID | nombre | email | fechaNacimiento | tipo |
-|---|---|---|---|---|
-| T01 | María García | maria@ejemplo.com | 1990-03-15 | TAQUILLERO |
-| T02 | Carlos Martín | carlos@ejemplo.com | 1995-07-21 | TIENDA |
-
-#### Entrada
-
-| ID | Sesión | Butaca | Cliente | Trabajador | precio | descuento |
-|---|---|---|---|---|---|---|
-| E04 | SE03 | B04 | C01 | T01 | 15 € | 0 € |
-
-#### Producto
-
-| ID | nombre | descripción | precio | stock |
-|---|---|---|---|---|
-| PR01 | Palomitas grandes | Cubo de palomitas grande | 5 € | 40 |
-| PR02 | Refresco | Refresco de 500 ml | 3 € | 60 |
-
-#### VentaProducto
-
-| ID | fechaHora | importe | estado | Trabajador | Entrada |
-|---|---|---|---|---|---|
-| V01 | 2026-11-12 18:45 | 11 € | EN_PREPARACIÓN | T02 | E04 |
-
-#### LineaVenta
-
-| Venta | Producto | unidades | precioUnitario |
-|---|---|---|---|
-| V01 | PR01 | 1 | 5 € |
-| V01 | PR02 | 2 | 3 € |
+<img width="1419" height="1217" alt="Copia de Escenarios de prueba 1-CINEAPOLIS_CHIQUITINES_UML drawio" src="https://github.com/user-attachments/assets/048ef453-96e7-4273-b0ef-bf07e193ae45" />
 
 #### Comprobaciones
 
