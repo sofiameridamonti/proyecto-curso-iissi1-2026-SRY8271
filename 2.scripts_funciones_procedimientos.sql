@@ -159,6 +159,10 @@ DELIMITER ;
 
 
 -- PROCEDURES
+
+-- Registra la compra de una entrada para una sesión y butaca determinadas,
+-- asociándola al cliente y al trabajador que realiza la venta.
+
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE sp_comprar_entrada(
@@ -189,6 +193,9 @@ END //
 DELIMITER ;
 
 
+-- Programa una nueva sesión de una película en una sala,
+-- indicando la fecha y hora de la proyección.
+
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE sp_programar_sesion(
@@ -198,7 +205,6 @@ CREATE OR REPLACE PROCEDURE sp_programar_sesion(
     IN p_hora TIME
 )
 BEGIN
-
     INSERT INTO Sesion (
         idPelicula,
         idSala,
@@ -216,8 +222,9 @@ END //
 
 DELIMITER ;
 
--- cambiar estado de un pedido
 
+-- Actualiza el estado de un pedido existente,
+-- permitiendo establecerlo como pendiente, en preparación o entregado.
 
 DELIMITER //
 
@@ -230,7 +237,6 @@ CREATE OR REPLACE PROCEDURE sp_cambiar_estado_pedido(
     )
 )
 BEGIN
-
     UPDATE VentaProducto
     SET estado = p_nuevoEstado
     WHERE id = p_idVenta;
@@ -240,7 +246,9 @@ END //
 DELIMITER ;
 
 
-
+-- Registra la compra de un producto, creando una venta y su
+-- correspondiente línea de venta. Utiliza una transacción
+-- para garantizar que ambas operaciones se realicen correctamente.
 
 DELIMITER //
 
@@ -251,22 +259,28 @@ CREATE OR REPLACE PROCEDURE sp_registrar_compra_producto(
     IN p_unidades INT
 )
 BEGIN
+    -- Variables para almacenar el precio y el identificador de la venta.
     DECLARE v_precio DECIMAL(6,2);
     DECLARE v_idVenta INT;
 
+    -- Si se produce un error SQL, deshace la transacción
+    -- y vuelve a lanzar el error.
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
         RESIGNAL;
     END;
 
+    -- Inicia la transacción.
     START TRANSACTION;
 
+    -- Obtiene el precio actual del producto.
     SELECT precio
     INTO v_precio
     FROM Producto
     WHERE id = p_idProducto;
 
+    -- Registra la venta, asociada opcionalmente a una entrada.
     INSERT INTO VentaProducto (
         idTrabajador,
         idEntrada
@@ -276,8 +290,10 @@ BEGIN
         p_idEntrada
     );
 
+    -- Recupera el identificador de la venta recién creada.
     SET v_idVenta = LAST_INSERT_ID();
 
+    -- Registra el producto, las unidades y su precio unitario.
     INSERT INTO LineaVenta (
         idVenta,
         idProducto,
@@ -291,6 +307,7 @@ BEGIN
         v_precio
     );
 
+    -- Confirma los cambios realizados.
     COMMIT;
 
 END //

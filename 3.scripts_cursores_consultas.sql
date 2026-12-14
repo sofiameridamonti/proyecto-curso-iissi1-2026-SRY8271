@@ -41,7 +41,7 @@ SELECT
 FROM Sesion AS s
 JOIN Sala AS sa ON sa.id = s.idSala
 JOIN Butaca AS b ON b.idSala = sa.id
-LEFT JOIN Entrada AS e
+LEFT JOIN Entrada AS e --para conservar todas las butacas, aunque no tengan entrada asociada
     ON e.idSesion = s.id
    AND e.idButaca = b.id;
 
