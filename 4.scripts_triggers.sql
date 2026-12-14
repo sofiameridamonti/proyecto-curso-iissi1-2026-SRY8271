@@ -9,6 +9,10 @@ BEGIN
     DECLARE vSalaSesion INT;
     DECLARE vSalaButaca INT;
 
+    -- RN-07: calcular el descuento según el tipo de cliente.
+    SET NEW.descuento = NEW.precio
+        - fn_precio_final_entrada(NEW.precio, NEW.idCliente);
+
     SELECT idSala INTO vSalaSesion
     FROM Sesion
     WHERE id = NEW.idSesion;
@@ -33,6 +37,10 @@ FOR EACH ROW
 BEGIN
     DECLARE vSalaSesion INT;
     DECLARE vSalaButaca INT;
+
+    -- RN-07: recalcular el descuento si cambia el precio o el cliente.
+    SET NEW.descuento = NEW.precio
+        - fn_precio_final_entrada(NEW.precio, NEW.idCliente);
 
     SELECT idSala INTO vSalaSesion
     FROM Sesion

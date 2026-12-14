@@ -133,7 +133,8 @@ CREATE TABLE Trabajador (
 -- Requisito de Información: R.I.05
 -- Reglas de negocio:
 --   RN-01: Una butaca no puede estar reservada dos veces en la misma sesión (uk_entrada_sesion_butaca).
---   RN-07: Los descuentos deben ser válidos (0 <= descuento <= precio) y precio >= 0.
+--   RN-07: El descuento se calcula según el tipo de cliente en el trigger de Entrada;
+--          los CHECK validan que el precio y el descuento sean válidos.
 --   RN-02: La butaca debe pertenecer a la sala de la sesión (validación por Trigger en script 4).
 -- -----------------------------------------------------------------------------
 CREATE TABLE Entrada (

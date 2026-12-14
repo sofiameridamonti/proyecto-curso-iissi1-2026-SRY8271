@@ -108,17 +108,17 @@ INSERT INTO Sesion (id, idPelicula, idSala, fecha, hora) VALUES
 -- -----------------------------------------------------------------------------
 -- 5. POBLADO DE ENTRADAS
 -- -----------------------------------------------------------------------------
-INSERT INTO Entrada (id, precio, descuento, fechaHoraCompra, idSesion, idButaca, idCliente, idTrabajador) VALUES
+INSERT INTO Entrada (id, precio, fechaHoraCompra, idSesion, idButaca, idCliente, idTrabajador) VALUES
 -- Escenario 1
-(1, 8.00, 0.00, '2026-11-10 16:40:00', 1, 1, 1, 7), -- E01: SE01, B01 (Sala 1 A-1), Ana López (C01), María García (T01)
-(2, 8.00, 2.00, '2026-11-10 16:45:00', 1, 2, 2, 7), -- E02: SE01, B02 (Sala 1 A-2), Pablo Ruiz (C02 - Estudiante), María García (T01)
-(3, 8.00, 0.00, '2026-11-10 19:45:00', 2, 1, 1, 7), -- E03: SE02, B01 (Sala 1 A-1), Ana López (C01), María García (T01)
+(1, 8.00, '2026-11-10 16:40:00', 1, 1, 1, 7), -- E01: SE01, B01 (Sala 1 A-1), Ana López (C01), María García (T01)
+(2, 8.00, '2026-11-10 16:45:00', 1, 2, 2, 7), -- E02: SE01, B02 (Sala 1 A-2), Pablo Ruiz (C02 - Estudiante), María García (T01)
+(3, 8.00, '2026-11-10 19:45:00', 2, 1, 1, 7), -- E03: SE02, B01 (Sala 1 A-1), Ana López (C01), María García (T01)
 
 -- Escenario 2
-(4, 15.00, 0.00, '2026-11-12 18:45:00', 3, 7, 1, 7), -- E04: SE03, B04 (Sala 2 A-1, Superpremium), Ana López (C01), María García (T01)
+(4, 15.00, '2026-11-12 18:45:00', 3, 7, 1, 7), -- E04: SE03, B04 (Sala 2 A-1, Superpremium), Ana López (C01), María García (T01)
 
 -- Entradas adicionales de prueba
-(5, 9.50, 2.50, '2026-11-15 18:00:00', 5, 10, 3, 10); -- E05: SE05, B10 (Sala 3 A-1), Carmen Benítez (C03 - Mayor 65), Laura Alonso (T04)
+(5, 9.50, '2026-11-15 18:00:00', 5, 10, 3, 10); -- E05: SE05, B10 (Sala 3 A-1), Carmen Benítez (C03 - Mayor 65), Laura Alonso (T04)
 
 -- -----------------------------------------------------------------------------
 -- 6. POBLADO DE PRODUCTOS DE TIENDA

@@ -166,26 +166,22 @@ CREATE OR REPLACE PROCEDURE sp_comprar_entrada(
     IN p_idButaca INT,
     IN p_idCliente INT,
     IN p_idTrabajador INT,
-    IN p_precio DECIMAL(6,2),
-    IN p_descuento DECIMAL(6,2)
+    IN p_precio DECIMAL(6,2)
 )
 BEGIN
-
     INSERT INTO Entrada (
         idSesion,
         idButaca,
         idCliente,
         idTrabajador,
-        precio,
-        descuento
+        precio
     )
     VALUES (
         p_idSesion,
         p_idButaca,
         p_idCliente,
         p_idTrabajador,
-        p_precio,
-        p_descuento
+        p_precio
     );
 
 END //

@@ -4,16 +4,28 @@ USE cineapolis_cinenova;
 -- Los casos negativos se ejecutan individualmente porque deben producir un error.
 
 -- Requisito 1 / RN-01: aceptar la compra de una entrada con butaca libre.
-CALL sp_comprar_entrada(1, 3, 1, 7, 8.00, 0.00);
+CALL sp_comprar_entrada(1, 3, 1, 7, 8.00);
 
 -- Requisito 1 / RN-01: rechazar una butaca ya ocupada en la misma sesión.
--- CALL sp_comprar_entrada(1, 1, 4, 7, 8.00, 0.00);
+-- CALL sp_comprar_entrada(1, 1, 4, 7, 8.00);
 
 -- Requisito 1 / RN-02: rechazar una butaca que no pertenece a la sala de la sesión.
--- CALL sp_comprar_entrada(1, 7, 4, 7, 8.00, 0.00);
+-- CALL sp_comprar_entrada(1, 7, 4, 7, 8.00);
 
--- Requisito 1 / RN-07: rechazar un descuento superior al precio de la entrada.
--- CALL sp_comprar_entrada(1, 4, 4, 7, 8.00, 8.01);
+-- Requisito 1 / RN-07: calcular automáticamente el descuento de un estudiante (20 %).
+CALL sp_comprar_entrada(1, 4, 4, 7, 10.00);
+-- Esperado: descuento 2.00 y precio final 8.00.
+SELECT idCliente, precio, descuento, precio - descuento AS precioFinal
+FROM Entrada
+WHERE idSesion = 1 AND idButaca = 4;
+
+-- RN-07: un INSERT directo también calcula el descuento automáticamente.
+INSERT INTO Entrada (idSesion, idButaca, idCliente, idTrabajador, precio)
+VALUES (1, 5, 3, 7, 10.00);
+-- Esperado: descuento 3.00 y precio final 7.00.
+SELECT idCliente, precio, descuento, precio - descuento AS precioFinal
+FROM Entrada
+WHERE idSesion = 1 AND idButaca = 5;
 
 
 -- Requisito 2 / RN-03: aceptar sesiones sin conflictos y rechazar sesiones solapadas.

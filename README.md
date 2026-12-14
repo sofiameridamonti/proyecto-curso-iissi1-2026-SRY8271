@@ -507,9 +507,9 @@ Cliente(!id, @personaId, puntos, @tipoClienteId)
 
 TipoCliente(!id, nombre)
 
-Entrada(!id, #(@sesionId, @butacaId), @clienteId, @trabajadorId, precio, descuento)
+Entrada(!id, #(@sesionId, @butacaId), @clienteId, @trabajadorId, precio, descuento, fechaHoraCompra)
 
-Producto(!id, #nombre, descripcion, precio, stock)
+Producto(!id, nombre, descripcion, precio, stock)
 
 VentaProducto(!id, @trabajadorId, @entradaId, fechaHora, @estadoPedidoId)
 
@@ -544,7 +544,7 @@ A continuación se detalla la trazabilidad entre los elementos del Modelo Concep
 * **CONST-08 (`CHECK` en `Pelicula` y `Sala`):** Valida que la duración y capacidad sean positivas (`duracion > 0`, `capacidad > 0`) y que `fechaFin >= fechaEstreno`.
 
 #### Disparadores (`TRIG`)
-* **TRIG-01 (`trg_entrada_butaca_sala` en `Entrada`):** Comprueba antes de insertar o actualizar una entrada que el `salaId` de la `Butaca` asociada coincida con el `salaId` de la `Sesion` correspondiente (**RN-02**).
+* **TRIG-01 (`trg_entrada_butaca_sala` en `Entrada`):** Comprueba que la butaca pertenezca a la sala de la sesión (**RN-02**) y calcula el descuento según el tipo de cliente antes de insertar o actualizar la entrada (**RN-07**).
 * **TRIG-02 (`trg_sesion_sin_solapamiento` en `Sesion`):** Comprueba antes de insertar o actualizar una sesión que su intervalo `[hora, hora + Pelicula.duracion]` no se solape con ninguna otra sesión programada en la misma sala y fecha (**RN-03**).
 * **TRIG-03 (triggers de `LineaVenta`):** Comprueba la disponibilidad de stock y actualiza el stock y el importe de la venta al insertar, actualizar o eliminar líneas (**RN-04** y **RN-05**).
 * **TRIG-04 (`trg_venta_superpremium` en `VentaProducto`):** Comprueba antes de insertar o actualizar una venta con `entradaId IS NOT NULL` que la sala de la sesión asociada a dicha entrada sea de tipo `SUPER_PREMIUM` (**RN-06**).
@@ -580,7 +580,7 @@ A continuación se detalla la trazabilidad entre los elementos del Modelo Concep
 | **CONST-06 (`CHECK` LineaVenta)** | | | | | | | | | | | X | | | | | | | |
 | **CONST-07 (`CHECK` Entrada)** | | | | | | | | X | | | | | | | | | | X |
 | **CONST-08 (`CHECK` Pelicula/Sala)** | X | X | | | | | | | | | | | | | | | | |
-| **TRIG-01 (`trg_entrada_butaca_sala`)** | | X | X | X | | | | X | | | | | X | | | | | |
+| **TRIG-01 (`trg_entrada_butaca_sala`)** | | X | X | X | | | X | X | | | | | X | | | | | X |
 | **TRIG-02 (`trg_sesion_sin_solapamiento`)** | X | X | | X | | | | | | | | | | X | | | | |
 | **TRIG-03 (triggers de `LineaVenta`)** | | | | | | | | | X | X | X | | | | X | X | | |
 | **TRIG-04 (`trg_venta_superpremium`)** | | X | | X | | | | X | | X | | | | | | | X | |
