@@ -107,7 +107,7 @@ Como cliente quiero consultar las sesiones disponibles de una película que haya
 Como cliente quiero consultar las butacas disponibles para la sesión que he elegido, mostrando su fila y número, para seleccionar el asiento que mejor me convenga.
 
 #### RG3-RF-04. Consultar el historial de entradas de un cliente
-Como cliente quiero consultar las entradas que he adquirido, mostrando la película, fecha y hora de la sesión, precio y descuento aplicado, para llevar un registro de mis compras. (proximas).
+Como cliente quiero consultar las entradas que he adquirido, mostrando la película, fecha y hora de la sesión, precio y descuento aplicado, para llevar un registro de mis compras.
 
 #### RG4-RF-05. Consultar las ventas de entradas realizadas por un trabajador
 Como gerente quiero consultar las entradas vendidas por un taquillero durante un intervalo de fechas, mostrando la película, sesión, precio y descuento de cada entrada, para llevar un control de las ventas realizadas por cada trabajador.
@@ -170,6 +170,7 @@ para organizar la programación de las proyecciones del cine.
 Como taquillero quiero que el sistema almacene la información de las entradas vendidas, incluyendo su:
 - precio
 - descuento aplicado
+- fecha y hora de venta (`fechaHoraCompra`)
 - sesión
 - butaca
 - trabajador que realizó la venta
@@ -307,20 +308,16 @@ Resultado esperado: la operación se realiza correctamente.
 El descuento aplicado a una entrada no podrá ser negativo ni superar el precio original de la entrada. El importe final de la entrada nunca podrá ser negativo. Al calcular el precio final, se aplicará un descuento del 30 % a clientes de tipo `MAYOR_65` y del 20 % a clientes de tipo `ESTUDIANTE`. Los clientes de tipo `NORMAL` no tendrán descuento.
 
 **Prueba de aceptación**
-- Registrar una entrada con un precio de 10 € y un descuento de 2 €. 
-Resultado esperado: el importe final es de 8 €.
+- Registrar una entrada de 10 € para un cliente `ESTUDIANTE` sin indicar el descuento.
+Resultado esperado: el sistema calcula un descuento de 2 € y el importe final es de 8 €.
 - Calcular el precio de una entrada de 10 € para un cliente de tipo `MAYOR_65`. 
 Resultado esperado: se aplica un descuento del 30 % y el precio final es de 7 €.
 - Calcular el precio de una entrada de 10 € para un cliente tipo `ESTUDIANTE`. 
 Resultado esperado: se aplica un descuento del 20 % y el precio final es de 8 €.
 - Calcular el precio de una entrada para un cliente tipo `NORMAL`. 
 Resultado esperado: no se aplica descuento y el precio final coincide con el original.
-- Intentar aplicar un descuento de 12 € a una entrada de 10 €. 
-Resultado esperado: el sistema rechaza la operación.
-- Intentar aplicar un descuento negativo. 
-Resultado esperado: el sistema rechaza la operación.
-- Registrar una entrada sin descuento. 
-Resultado esperado: el importe final coincide con el precio original.
+- Insertar directamente una entrada de 10 € para un cliente `MAYOR_65` sin proporcionar el descuento.
+Resultado esperado: el sistema calcula un descuento de 3 € y el importe final es de 7 €.
 
 
 
